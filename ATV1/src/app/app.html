@@ -1,0 +1,29 @@
+<header class="w-full min-h-[120px] bg-emerald-600 text-white flex items-center justify-between px-6">
+
+  <h1 class="text-3xl md:text-[45px] font-bold font-[Open_Sans]">
+    Plantas Raras & Kras
+  </h1>
+
+  <nav class="flex gap-3">
+
+    <a
+      routerLink="/"
+      class="bg-white text-emerald-700 font-bold px-5 py-3 rounded-lg hover:bg-gray-100"
+    >
+      Início
+    </a>
+
+    <a
+      routerLink="/cadastro"
+      class="bg-white text-emerald-700 font-bold px-5 py-3 rounded-lg hover:bg-gray-100"
+    >
+      Cadastrar
+    </a>
+
+  </nav>
+
+</header>
+
+<main class="min-h-screen bg-gray-100">
+  <router-outlet />
+</main>

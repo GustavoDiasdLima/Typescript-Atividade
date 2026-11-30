@@ -1,0 +1,24 @@
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-8">
+
+  @for (planta of plantas(); track planta.id) {
+
+    <app-planta-card
+      [planta]="planta"
+      (excluir)="excluirPlanta($event)"
+    />
+
+  } @empty {
+
+    <div class="col-span-full text-center p-10">
+      <h2 class="text-xl font-bold">
+        Nenhuma planta cadastrada
+      </h2>
+
+      <p class="text-gray-500">
+        Cadastre sua primeira planta!
+      </p>
+    </div>
+
+  }
+
+</div>

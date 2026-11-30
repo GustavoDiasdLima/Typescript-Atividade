@@ -1,0 +1,45 @@
+
+<p-card [style]="{ width: '25rem', overflow: 'hidden' }">
+
+  <ng-template #header>
+    <img
+      alt="Imagem da planta"
+      class="w-full h-[300px] object-cover"
+      [src]="planta().imagem || 'imagens/monstera1.webp'"
+    />
+  </ng-template>
+
+  <ng-template #title>
+    {{ planta().nome }}
+  </ng-template>
+
+  <ng-template #subtitle>
+    {{ planta().rara ? 'Planta rara' : 'Planta comum' }}
+  </ng-template>
+
+  <p>
+    Preço: R$ {{ planta().preco }}
+  </p>
+
+  <ng-template #footer>
+
+    <div class="flex gap-2">
+
+      <a
+        [routerLink]="['/editar', planta().id]"
+        class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2 rounded-lg"
+      >
+        Editar
+      </a>
+
+      <p-button
+        label="Excluir"
+        severity="danger"
+        (click)="emitirExclusao()"
+      />
+
+    </div>
+
+  </ng-template>
+
+</p-card>

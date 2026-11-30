@@ -1,0 +1,123 @@
+
+<div class="min-h-screen bg-gray-100 p-6">
+
+  <div class="max-w-2xl mx-auto bg-white rounded-xl shadow-lg p-8">
+
+    <h2 class="text-3xl font-bold text-emerald-700 mb-2">
+      Editar Planta
+    </h2>
+
+    <p class="text-gray-500 mb-6">
+      Altere as informações da planta selecionada.
+    </p>
+
+    <form (submit)="atualizar($event)" class="flex flex-col gap-5">
+
+      <!-- Nome -->
+      <div>
+        <label class="block font-semibold mb-2">Nome da planta</label>
+        <input
+          type="text"
+          [formField]="formulario.nome"
+          class="w-full border rounded-lg p-3"
+        />
+
+        @if (formulario.nome().touched() && formulario.nome().invalid()) {
+          @for (erro of formulario.nome().errors(); track $index) {
+            <p class="text-red-600 text-sm mt-1">{{ erro.message }}</p>
+          }
+        }
+      </div>
+
+      <!-- Preço -->
+      <div>
+        <label class="block font-semibold mb-2">Preço (R$)</label>
+        <input
+          type="number"
+          step="0.01"
+          [formField]="formulario.preco"
+          class="w-full border rounded-lg p-3"
+        />
+
+        @if (formulario.preco().touched() && formulario.preco().invalid()) {
+          @for (erro of formulario.preco().errors(); track $index) {
+            <p class="text-red-600 text-sm mt-1">{{ erro.message }}</p>
+          }
+        }
+      </div>
+
+      <!-- Descrição -->
+      <div>
+        <label class="block font-semibold mb-2">Descrição</label>
+        <textarea
+          [formField]="formulario.descricao"
+          rows="4"
+          class="w-full border rounded-lg p-3"
+        ></textarea>
+
+        @if (formulario.descricao().touched() && formulario.descricao().invalid()) {
+          @for (erro of formulario.descricao().errors(); track $index) {
+            <p class="text-red-600 text-sm mt-1">{{ erro.message }}</p>
+          }
+        }
+      </div>
+
+      <!-- Imagem -->
+      <div>
+        <label class="block font-semibold mb-2">URL da imagem</label>
+        <input
+          type="text"
+          [formField]="formulario.imagem"
+          class="w-full border rounded-lg p-3"
+        />
+      </div>
+
+      <!-- Data -->
+      <div>
+        <label class="block font-semibold mb-2">Data da compra</label>
+        <input
+          type="date"
+          [formField]="formulario.dataCompra"
+          class="w-full border rounded-lg p-3"
+        />
+
+        @if (formulario.dataCompra().touched() && formulario.dataCompra().invalid()) {
+          @for (erro of formulario.dataCompra().errors(); track $index) {
+            <p class="text-red-600 text-sm mt-1">{{ erro.message }}</p>
+          }
+        }
+      </div>
+
+      <!-- Planta rara -->
+      <div class="flex items-center gap-3">
+        <input
+          type="checkbox"
+          [formField]="formulario.rara"
+          class="w-5 h-5 accent-emerald-600"
+        />
+        <label class="font-semibold">Esta planta é rara?</label>
+      </div>
+
+      <!-- Botões -->
+      <div class="flex gap-3">
+
+        <button
+          type="submit"
+          class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold p-3 rounded-lg"
+        >
+          Salvar alterações
+        </button>
+
+        <a
+          routerLink="/"
+          class="flex-1 text-center bg-gray-300 hover:bg-gray-400 font-bold p-3 rounded-lg"
+        >
+          Cancelar
+        </a>
+
+      </div>
+
+    </form>
+
+  </div>
+</div>
